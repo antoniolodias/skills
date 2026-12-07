@@ -1,0 +1,5 @@
+interface:
+  display_name: "Walk Me Through"
+  short_description: "Mentor-style walkthrough of a change"
+policy:
+  allow_implicit_invocation: false

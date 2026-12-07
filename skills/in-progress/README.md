@@ -14,3 +14,7 @@ npx skills@latest add mattpocock/skills --skill=<name>
 - **[writing-shape](./writing-shape/SKILL.md)**: Take a markdown file of raw material and shape it into an article paragraph by paragraph, arguing format choices at each step.
 - **[claude-handoff](./claude-handoff/SKILL.md)**: Hand the current conversation off to a fresh background agent that picks up the work immediately, seeded with a handoff summary via `claude --bg`. User-invoked.
 - **[setup-ts-deep-modules](./setup-ts-deep-modules/SKILL.md)**: Wire dependency-cruiser into a TypeScript repo so each package is a deep module: implementation hidden in subfolders, reachable only through its entry-point files, tests exercising it through those. User-invoked.
+- **[walk-me-through](./walk-me-through/SKILL.md)**: Mentor-style walkthrough of a branch, commit, files or selection: what was built, why, and how to test it by hand via UI, curl or GraphQL. User-invoked.
+- **[help-me-answer](./help-me-answer/SKILL.md)**: Stuck on a grill question? Writes a briefing and a command that opens a mentor session in a new terminal to explain it, keeping the grill context clean. User-invoked.
+- **[strict-review](./strict-review/SKILL.md)**: Brutally honest code review of a branch or PR using 3 parallel specialist agents (security, tests, architecture). Findings reported inline only, nothing posted. User-invoked.
+- **[be-harness](./be-harness/SKILL.md)**: Build a throwaway test UI that triggers what was built in the BE, happy and error paths, with plain explanations of what each interaction proves. User-invoked.

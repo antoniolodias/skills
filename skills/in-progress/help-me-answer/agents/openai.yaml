@@ -1,0 +1,5 @@
+interface:
+  display_name: "Help Me Answer"
+  short_description: "Mentor session in a new terminal to explain a grill question"
+policy:
+  allow_implicit_invocation: false

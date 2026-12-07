@@ -1,0 +1,5 @@
+interface:
+  display_name: "BE Harness"
+  short_description: "Build a throwaway test UI that triggers what the BE built"
+policy:
+  allow_implicit_invocation: false
