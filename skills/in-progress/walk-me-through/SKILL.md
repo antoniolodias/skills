@@ -1,6 +1,6 @@
 ---
 name: walk-me-through
-description: Mentor-style walkthrough of a branch, commit, files or selection: what was built, why, and copy-paste steps to test it by hand.
+description: "Mentor-style walkthrough of a branch, commit, files or selection: what was built, why, and copy-paste steps to test it by hand."
 argument-hint: "Scope: a commit, files, a selection, or blank for the current branch"
 disable-model-invocation: true
 ---
