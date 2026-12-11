@@ -9,9 +9,17 @@ metadata:
     url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
 ---
 
-Use this template for writing the PR body:
+Use this template for writing the PR body. A human reads it first, so it opens with plain prose explaining the change. The visuals and the rest support that prose, they don't replace it.
 
 ```markdown
+## What and why
+
+<a few sentences in plain prose: what changed, and why>
+
+## Approach
+
+<why this way, plus the alternatives considered and why they lost>
+
 ## Summary
 
 <diagram, diff-sketch, or tree>
@@ -34,11 +42,27 @@ Use this template for writing the PR body:
 
 ## Sections
 
-Skip all preambles and keep prose brief. Use the user's domain language from `GLOSSARY.md`.
+Start at the first heading, no preamble. Use the user's domain language from `GLOSSARY.md`.
+
+### Gathering context
+
+Before writing, check `ls .scratch` in the repo for a folder matching the ticket or feature (spec, issues, grill answers, walkthroughs, harness notes). If there is one, skim it for the why and the alternatives that were discussed. Don't hunt: when the diff and conversation already explain the change, skip it. When in doubt about the reasoning, look there.
+
+### What and why
+
+Write for a teammate who hasn't seen the ticket or the conversation. Say what the PR does and the problem or goal behind it. Two to four sentences, written as a person would explain it across a desk, not as a changelog or a handoff note to another agent.
+
+### Approach
+
+Explain the reasoning a reviewer can't get from the diff: why this design, what else you considered, and why you dropped it. Include dead ends and trade-offs that were weighed, and anything deliberately left out of scope. Skip the section only when the change is trivial and there was no real choice.
+
+### Writing the prose
+
+Load the `writing-style` skill before writing "What and why" and "Approach" if it is available. Otherwise: short, direct sentences, first person is fine ("I went with X because..."), no filler, no em dashes, no AI-sounding phrasing ("This PR introduces...", "robust", "seamlessly", "leverage"). Don't restate the diff line by line. Never add tool or agent attribution.
 
 ### Summary
 
-Pick the smallest view that makes the key point clear.
+The prose above carries the explanation. This section is the visual aid: pick the smallest view that makes the key point clear.
 
 - Show logic or an algorithm as pseudocode:
 
@@ -168,3 +192,8 @@ Execution-based evidence is A-tier. Test results, console output. Show the exact
 Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
 
 The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
+
+
+## Screenshot reminder
+
+After writing the body, if a screenshot or recording would help a reviewer understand the change (visual or UI changes, layout, flows), tell the user in your reply to add one, and where it would fit (usually Evidence). This goes in the chat message to the user only, never in the PR body. Don't put placeholder text like "TODO: add screenshot" in the body. Skip the reminder when the change isn't visual.

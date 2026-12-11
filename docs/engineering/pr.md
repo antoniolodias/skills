@@ -1,8 +1,8 @@
 ## What it does
 
-`pr` defines the shape of a pull request body: a **Summary** that shows the change, **Evidence** that it works, and a **Merge Danger** call on how risky it is to land. It is a format reference, not a workflow. It does not push a branch, open the PR, or decide what goes into it. It tells the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) what the body should look like when it writes one.
+`pr` defines the shape of a pull request body: a short prose **What and why** and **Approach** a human can read cold, a **Summary** that shows the change, **Evidence** that it works, and a **Merge Danger** call on how risky it is to land. It is a format reference, not a workflow. It does not push a branch, open the PR, or decide what goes into it. It tells the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) what the body should look like when it writes one.
 
-The summary is a visual, not a paragraph. A default PR body describes the diff in prose. This one picks the **smallest view** that makes the key point clear (pseudocode, a call tree, a component tree, a file tree, a Mermaid diagram, or a shaped diff) and keeps the words around it brief. The reviewer already has the diff open, so the body shows them its shape before they read it.
+The body opens in plain, human-sounding prose: what changed, why, and why this approach over the alternatives you considered. That is the part a reviewer reads first, and it is written to the `writing-style` skill's rules when available. The summary then adds a visual rather than more paragraphs. It picks the **smallest view** that makes the key point clear (pseudocode, a call tree, a component tree, a file tree, a Mermaid diagram, or a shaped diff) and keeps the words around it brief. The reviewer already has the diff open, so the body shows them its shape before they read it.
 
 ## When to reach for it
 
@@ -16,13 +16,21 @@ Type `/pr`, or the agent reaches for it automatically whenever it is writing a P
 
 ## The template
 
-Three sections, in this order:
+Five sections, in this order:
 
+- **What and why**: two to four sentences of prose. What the PR does and the problem behind it, for a teammate with no context.
+- **Approach**: why this design, the alternatives you weighed, and why they lost. Skipped only when there was no real choice.
 - **Summary**: one or more small visuals, each placed next to the short text it supports. Use one, sometimes several, rarely all of them. Keep only the calls, files, props, and boundaries the reviewer needs.
 - **Evidence**: a before and after. A screenshot is the strongest evidence when the change is visual and the [environment](https://www.aihero.dev/ai-coding-dictionary/environment) can take one. Otherwise, use the exact test that failed and now passes, written as pseudocode, or the console output that changed.
 - **Merge Danger**: whether the change is a **one-way door** or a **two-way door**, and its **blast radius**. A two-way door is cheap to reverse; a one-way door (a destructive migration, a public API removal, a hard-to-reverse decision) is not. Blast radius names what could break if the change is wrong: layout shift, consumers of an API, mobile responsiveness.
 
 The door call is the leading idea. It changes "is this safe to merge?" from a gut feeling into a stated claim the reviewer can disagree with. It also tells them where to spend their [human review](https://www.aihero.dev/ai-coding-dictionary/human-review). Skim a two-way door with a small blast radius, and read a one-way door slowly.
+
+## Context and screenshots
+
+Before writing, `pr` looks in the repo's `.scratch/` folder for a folder matching the ticket (spec, issues, notes) to pick up the why and the alternatives discussed. It's a light check, not a hunt, and it skips it when the diff and conversation already explain the change.
+
+When a screenshot would help a reviewer, the agent reminds you in its reply to add one. The reminder never goes in the PR body, so there is no placeholder to clean up before opening the PR.
 
 ## Common questions
 
@@ -65,7 +73,8 @@ Not by itself. One user's approach is a standing instruction in the repo's agent
 ## It's working if
 
 - You can tell what the PR changes from the Summary visual alone, before opening the diff.
-- The body has no preamble: it starts at the Summary heading.
+- The body has no preamble: it starts at the What and why heading.
+- A teammate with no context can read What and why and Approach and understand the change and the trade-offs.
 - The Evidence section shows a before and an after, not a claim that tests pass.
 - Every PR states a door and a blast radius, and the one-way doors are the ones you slow down on.
 
